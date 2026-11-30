@@ -1,26 +1,30 @@
 
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="utf-8">
-    <title>Redirecting...</title>
-    <script>
-      // GitHub Pages SPA redirect
-      var pathSegmentsToKeep = 0;
+<head>
+  <meta charset="utf-8" />
+  <title>Redirecting...</title>
+  <script>
+    var segmentCount = 1;
+    var location = window.location;
 
-      var l = window.location;
+    var redirect =
+      location.protocol + "//" + location.host +
+      location.pathname.split("/")
+        .slice(0, segmentCount + 1).join("/") +
+      "/?/" +
+      location.pathname.split("/")
+        .slice(segmentCount + 1).join("/")
+        .replace(/&/g, "~and~") +
+      (location.search
+        ? "&" + location.search.slice(1).replace(/&/g, "~and~")
+        : "") +
+      location.hash;
 
-      l.replace(
-        l.protocol + '//' + l.host +
-        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') +
-        '/?/' +
-        l.pathname.slice(1).replace(/&/g, '~and~') +
-        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
-        l.hash
-      );
-    </script>
-  </head>
-  <body>
-    Redirecting...
-  </body>
+    location.replace(redirect);
+  </script>
+</head>
+<body>
+  Redirecting...
+</body>
 </html>
